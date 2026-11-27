@@ -1,0 +1,709 @@
+icon: mdi:server-network
+max_columns: 2
+path: control
+sections:
+  - cards:
+      - badges:
+          - entity: sensor.idrac_r730xd_power
+            show_name: false
+            type: entity
+          - entity: sensor.idrac_r730xd_inlet_temp
+            show_name: false
+            type: entity
+          - type: entity
+            show_state: true
+            show_icon: true
+            entity: binary_sensor.idrac_r730xd_server_power
+        heading: Dell PowerEdge R730xd
+        icon: mdi:server
+        type: heading
+      - type: markdown
+        content: >-
+          ### Powered off
+
+          The R730xd is shut down. Sensor readings are hidden because the last
+          values are stale.
+        grid_options:
+          columns: full
+        visibility:
+          - condition: state
+            entity: input_boolean.r730xd_powered_on
+            state: 'off'
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r730xd_cpu_0_temperature
+            name: CPU 0
+          - entity: sensor.idrac_r730xd_cpu_1_temperature
+            name: CPU 1
+        layout:
+          names:
+            - id: n0
+              entity_index: 0
+              xpos: 50
+              ypos: 33
+              styles:
+                font-size: 0.8em
+            - id: n1
+              entity_index: 1
+              xpos: 50
+              ypos: 58
+              styles:
+                font-size: 0.8em
+          states:
+            - id: s0
+              entity_index: 0
+              xpos: 50
+              ypos: 46
+              styles:
+                font-size: 1.5em
+            - id: s1
+              entity_index: 1
+              xpos: 50
+              ypos: 71
+              styles:
+                font-size: 1.5em
+          horseshoes:
+            - id: h0
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 45
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 20
+                max: 100
+              color_stops:
+                '0': '#4caf50'
+                '60': '#ff9800'
+                '80': '#f44336'
+            - id: h1
+              entity_index: 1
+              xpos: 50
+              ypos: 50
+              radius: 34
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 20
+                max: 100
+              color_stops:
+                '0': '#4caf50'
+                '60': '#ff9800'
+                '80': '#f44336'
+        grid_options:
+          columns: 6
+          rows: 4
+        visibility:
+          - condition: state
+            entity: input_boolean.r730xd_powered_on
+            state: 'on'
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '60': '#ff9800'
+          '80': '#f44336'
+        horseshoe_scale:
+          min: 20
+          max: 100
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r730xd_inlet_temp
+            name: Inlet
+        layout:
+          names:
+            - id: 'n'
+              entity_index: 0
+              xpos: 50
+              ypos: 88
+              styles:
+                font-size: 1.2em
+          states:
+            - id: s
+              entity_index: 0
+              xpos: 50
+              ypos: 52
+              styles:
+                font-size: 2.2em
+          horseshoes:
+            - id: h
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 42
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 10
+                max: 50
+              color_stops:
+                '0': '#4caf50'
+                '30': '#ff9800'
+                '38': '#f44336'
+        grid_options:
+          columns: 3
+          rows: 2
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '30': '#ff9800'
+          '38': '#f44336'
+        horseshoe_scale:
+          min: 10
+          max: 50
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r730xd_exhaust_temp
+            name: Exhaust
+        layout:
+          names:
+            - id: 'n'
+              entity_index: 0
+              xpos: 50
+              ypos: 88
+              styles:
+                font-size: 1.2em
+          states:
+            - id: s
+              entity_index: 0
+              xpos: 50
+              ypos: 52
+              styles:
+                font-size: 2.2em
+          horseshoes:
+            - id: h
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 42
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 10
+                max: 70
+              color_stops:
+                '0': '#4caf50'
+                '45': '#ff9800'
+                '55': '#f44336'
+        grid_options:
+          columns: 3
+          rows: 2
+        visibility:
+          - condition: state
+            entity: input_boolean.r730xd_powered_on
+            state: 'on'
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '45': '#ff9800'
+          '55': '#f44336'
+        horseshoe_scale:
+          min: 10
+          max: 70
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r730xd_power
+            name: Power
+        layout:
+          names:
+            - id: 'n'
+              entity_index: 0
+              xpos: 50
+              ypos: 88
+              styles:
+                font-size: 1.2em
+          states:
+            - id: s
+              entity_index: 0
+              xpos: 50
+              ypos: 52
+              styles:
+                font-size: 2.2em
+          horseshoes:
+            - id: h
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 42
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 0
+                max: 750
+              color_stops:
+                '0': '#4caf50'
+                '450': '#ff9800'
+                '650': '#f44336'
+        grid_options:
+          columns: 3
+          rows: 2
+        visibility:
+          - condition: state
+            entity: input_boolean.r730xd_powered_on
+            state: 'on'
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '450': '#ff9800'
+          '650': '#f44336'
+        horseshoe_scale:
+          min: 0
+          max: 750
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r730xd_target_fan_speed
+            name: Target fan
+        layout:
+          names:
+            - id: 'n'
+              entity_index: 0
+              xpos: 50
+              ypos: 88
+              styles:
+                font-size: 1.2em
+          states:
+            - id: s
+              entity_index: 0
+              xpos: 50
+              ypos: 52
+              styles:
+                font-size: 2.2em
+          horseshoes:
+            - id: h
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 42
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 0
+                max: 100
+              color_stops:
+                '0': '#4caf50'
+                '50': '#ff9800'
+                '80': '#f44336'
+        grid_options:
+          columns: 3
+          rows: 2
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '50': '#ff9800'
+          '80': '#f44336'
+        horseshoe_scale:
+          min: 0
+          max: 100
+      - entity: binary_sensor.idrac_r730xd_psu1
+        grid_options:
+          columns: 6
+          rows: 1
+        name: PSU 1
+        type: tile
+      - color: red
+        entity: button.idrac_r730xd_shutdown_server
+        icon: mdi:power
+        name: Shutdown R730xd
+        tap_action:
+          action: perform-action
+          confirmation:
+            text: Gracefully shut down the R730xd?
+          perform_action: button.press
+          target:
+            entity_id: button.idrac_r730xd_shutdown_server
+        type: tile
+        visibility:
+          - condition: state
+            entity: input_boolean.r730xd_powered_on
+            state: 'on'
+      - type: tile
+        entity: button.idrac_r730xd_power_on_server
+        name: Power on R730xd
+        icon: mdi:power
+        color: green
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.idrac_r730xd_power_on_server
+          confirmation:
+            text: Power on the R730xd?
+        visibility:
+          - condition: state
+            entity: input_boolean.r730xd_powered_on
+            state: 'off'
+      - entities:
+          - entity: sensor.idrac_r730xd_cpu_0_temperature
+            name: CPU 0
+          - entity: sensor.idrac_r730xd_cpu_1_temperature
+            name: CPU 1
+          - entity: sensor.idrac_r730xd_inlet_temp
+            name: Inlet
+          - entity: sensor.idrac_r730xd_exhaust_temp
+            name: Exhaust
+        grid_options:
+          columns: full
+          rows: 5
+        hours_to_show: 24
+        title: Temperatures (24h)
+        type: history-graph
+        visibility:
+          - condition: state
+            entity: input_boolean.r730xd_powered_on
+            state: 'on'
+      - entities:
+          - entity: sensor.idrac_r730xd_fan1_rpm_rpm
+            name: Fan 1
+          - entity: sensor.idrac_r730xd_fan2_rpm_rpm
+            name: Fan 2
+          - entity: sensor.idrac_r730xd_fan3_rpm_rpm
+            name: Fan 3
+          - entity: sensor.idrac_r730xd_fan4_rpm_rpm
+            name: Fan 4
+          - entity: sensor.idrac_r730xd_fan5_rpm_rpm
+            name: Fan 5
+          - entity: sensor.idrac_r730xd_fan6_rpm_rpm
+            name: Fan 6
+        grid_options:
+          columns: full
+          rows: 5
+        hours_to_show: 24
+        title: Fans (RPM)
+        type: history-graph
+        visibility:
+          - condition: state
+            entity: input_boolean.r730xd_powered_on
+            state: 'on'
+    type: grid
+  - cards:
+      - badges:
+          - entity: sensor.idrac_r330_power
+            show_name: false
+            type: entity
+          - entity: sensor.idrac_r330_inlet_temp
+            show_name: false
+            type: entity
+          - type: entity
+            show_state: true
+            show_icon: true
+            entity: binary_sensor.idrac_r330_server_power
+        heading: Dell PowerEdge R330
+        icon: mdi:server
+        type: heading
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r330_cpu_0_temperature
+            name: CPU
+        layout:
+          names:
+            - id: 'n'
+              entity_index: 0
+              xpos: 50
+              ypos: 88
+              styles:
+                font-size: 0.9em
+          states:
+            - id: s
+              entity_index: 0
+              xpos: 50
+              ypos: 52
+              styles:
+                font-size: 2.2em
+          horseshoes:
+            - id: h
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 42
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 20
+                max: 100
+              color_stops:
+                '0': '#4caf50'
+                '60': '#ff9800'
+                '80': '#f44336'
+        grid_options:
+          columns: 6
+          rows: 4
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '60': '#ff9800'
+          '80': '#f44336'
+        horseshoe_scale:
+          min: 20
+          max: 100
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r330_inlet_temp
+            name: Inlet
+        layout:
+          names:
+            - id: 'n'
+              entity_index: 0
+              xpos: 50
+              ypos: 88
+              styles:
+                font-size: 1.2em
+          states:
+            - id: s
+              entity_index: 0
+              xpos: 50
+              ypos: 52
+              styles:
+                font-size: 2.2em
+          horseshoes:
+            - id: h
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 42
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 10
+                max: 50
+              color_stops:
+                '0': '#4caf50'
+                '30': '#ff9800'
+                '38': '#f44336'
+        grid_options:
+          columns: 3
+          rows: 2
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '30': '#ff9800'
+          '38': '#f44336'
+        horseshoe_scale:
+          min: 10
+          max: 50
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r330_exhaust_temp
+            name: Exhaust
+        layout:
+          names:
+            - id: 'n'
+              entity_index: 0
+              xpos: 50
+              ypos: 88
+              styles:
+                font-size: 1.2em
+          states:
+            - id: s
+              entity_index: 0
+              xpos: 50
+              ypos: 52
+              styles:
+                font-size: 2.2em
+          horseshoes:
+            - id: h
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 42
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 10
+                max: 70
+              color_stops:
+                '0': '#4caf50'
+                '45': '#ff9800'
+                '55': '#f44336'
+        grid_options:
+          columns: 3
+          rows: 2
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '45': '#ff9800'
+          '55': '#f44336'
+        horseshoe_scale:
+          min: 10
+          max: 70
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r330_power
+            name: Power
+        layout:
+          names:
+            - id: 'n'
+              entity_index: 0
+              xpos: 50
+              ypos: 88
+              styles:
+                font-size: 1.2em
+          states:
+            - id: s
+              entity_index: 0
+              xpos: 50
+              ypos: 52
+              styles:
+                font-size: 2.2em
+          horseshoes:
+            - id: h
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 42
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 0
+                max: 350
+              color_stops:
+                '0': '#4caf50'
+                '200': '#ff9800'
+                '300': '#f44336'
+        grid_options:
+          columns: 3
+          rows: 2
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '200': '#ff9800'
+          '300': '#f44336'
+        horseshoe_scale:
+          min: 0
+          max: 350
+      - type: custom:flex-horseshoe-card
+        entities:
+          - entity: sensor.idrac_r330_target_fan_speed
+            name: Target fan
+        layout:
+          names:
+            - id: 'n'
+              entity_index: 0
+              xpos: 50
+              ypos: 88
+              styles:
+                font-size: 1.2em
+          states:
+            - id: s
+              entity_index: 0
+              xpos: 50
+              ypos: 52
+              styles:
+                font-size: 2.2em
+          horseshoes:
+            - id: h
+              entity_index: 0
+              xpos: 50
+              ypos: 50
+              radius: 42
+              arc_degrees: 260
+              show:
+                horseshoe: true
+                style: colorstopgradient
+              horseshoe_scale:
+                min: 0
+                max: 100
+              color_stops:
+                '0': '#4caf50'
+                '50': '#ff9800'
+                '80': '#f44336'
+        grid_options:
+          columns: 3
+          rows: 2
+        show:
+          horseshoe_style: colorstopgradient
+        color_stops:
+          '0': '#4caf50'
+          '50': '#ff9800'
+          '80': '#f44336'
+        horseshoe_scale:
+          min: 0
+          max: 100
+      - entity: binary_sensor.idrac_r330_psu1
+        grid_options:
+          columns: 6
+          rows: 1
+        name: PSU 1
+        type: tile
+      - color: red
+        entity: button.idrac_r330_shutdown_server
+        icon: mdi:power
+        name: Shutdown R330
+        tap_action:
+          action: perform-action
+          confirmation:
+            text: Gracefully shut down the R330?
+          perform_action: button.press
+          target:
+            entity_id: button.idrac_r330_shutdown_server
+        type: tile
+      - entities:
+          - entity: sensor.idrac_r330_cpu_0_temperature
+            name: CPU
+          - entity: sensor.idrac_r330_inlet_temp
+            name: Inlet
+          - entity: sensor.idrac_r330_exhaust_temp
+            name: Exhaust
+        grid_options:
+          columns: full
+          rows: 5
+        hours_to_show: 24
+        title: Temperatures (24h)
+        type: history-graph
+      - entities:
+          - entity: sensor.idrac_r330_fan1a_rpm
+            name: 1A
+          - entity: sensor.idrac_r330_fan1b_rpm
+            name: 1B
+          - entity: sensor.idrac_r330_fan2a_rpm
+            name: 2A
+          - entity: sensor.idrac_r330_fan2b_rpm
+            name: 2B
+          - entity: sensor.idrac_r330_fan3a_rpm
+            name: 3A
+          - entity: sensor.idrac_r330_fan3b_rpm
+            name: 3B
+          - entity: sensor.idrac_r330_fan4a_rpm
+            name: 4A
+          - entity: sensor.idrac_r330_fan4b_rpm
+            name: 4B
+        grid_options:
+          columns: full
+          rows: 5
+        hours_to_show: 24
+        title: Fans (RPM)
+        type: history-graph
+    type: grid
+title: Control Centre
+type: sections
+visible:
+  - user: dd4cf85cdf05494e8555d378edc7d896
+cards: []
